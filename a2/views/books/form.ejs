@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<h1><%= isNew ? 'New book' : 'Edit book' %></h1>
+<% if (error) { %><p class="error-box" role="alert"><%= error %></p><% } %>
+<%
+  const val = (k) => (item[k] === undefined || item[k] === null) ? '' : item[k];
+  const err = (k) => errors[k] ? errors[k] : null;
+%>
+<form method="post" action="<%= action %>" class="stack">
+  <label for="title">Title</label>
+  <input id="title" name="title" type="text" required minlength="2" maxlength="200" value="<%= val('title') %>">
+  <% if (err('title')) { %><span class="field-error"><%= err('title') %></span><% } %>
+
+  <label for="author">Author</label>
+  <input id="author" name="author" type="text" required minlength="2" maxlength="100" value="<%= val('author') %>">
+  <% if (err('author')) { %><span class="field-error"><%= err('author') %></span><% } %>
+
+  <label for="isbn">ISBN</label>
+  <input id="isbn" name="isbn" type="text" required pattern="[0-9Xx\-]{10,17}" title="10-17 characters: digits, X or dashes" value="<%= val('isbn') %>">
+  <% if (err('isbn')) { %><span class="field-error"><%= err('isbn') %></span><% } %>
+
+  <label for="genre">Genre</label>
+  <select id="genre" name="genre" required>
+    <option value="">Choose…</option>
+    <% genres.forEach(g => { %><option value="<%= g %>" <%= val('genre') === g ? 'selected' : '' %>><%= g %></option><% }) %>
+  </select>
+  <% if (err('genre')) { %><span class="field-error"><%= err('genre') %></span><% } %>
+
+  <label for="year">Year</label>
+  <input id="year" name="year" type="number" step="1" required min="1400" max="2100" value="<%= val('year') %>">
+  <% if (err('year')) { %><span class="field-error"><%= err('year') %></span><% } %>
+
+  <label for="pages">Pages</label>
+  <input id="pages" name="pages" type="number" step="1" required min="1" max="5000" value="<%= val('pages') %>">
+  <% if (err('pages')) { %><span class="field-error"><%= err('pages') %></span><% } %>
+
+  <label for="status">Status</label>
+  <select id="status" name="status" required>
+    <% statuses.forEach(s => { %><option value="<%= s %>" <%= (val('status') || 'available') === s ? 'selected' : '' %>><%= s %></option><% }) %>
+  </select>
+  <% if (err('status')) { %><span class="field-error"><%= err('status') %></span><% } %>
+
+  <label for="notes">Notes (optional)</label>
+  <textarea id="notes" name="notes" rows="3" maxlength="500"><%= val('notes') %></textarea>
+  <% if (err('notes')) { %><span class="field-error"><%= err('notes') %></span><% } %>
+
+  <div class="actions">
+    <button type="submit"><%= isNew ? 'Create' : 'Save' %></button>
+    <a href="<%= isNew ? '/books' : action %>">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
