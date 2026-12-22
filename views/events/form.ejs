@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: heading }) %>
+<% if (Object.keys(errors).length > 0) { %>
+  <div class="error-box" role="alert"><p>Please fix the errors:</p><ul>
+    <% for (const text of Object.values(errors)) { %><li><%= text %></li><% } %>
+  </ul></div>
+<% } %>
+
+<form method="post" action="<%= action %>" class="card">
+  <label for="title">Title</label>
+  <input id="title" name="title" required minlength="<%= schema.title.min %>" maxlength="<%= schema.title.max %>" value="<%= values.title ?? '' %>">
+  <p class="error"><%= errors.title || '' %></p>
+
+  <label for="category">Category</label>
+  <select id="category" name="category" required>
+    <option value="">Choose…</option>
+    <% for (const c of categories) { %><option value="<%= c %>" <%= values.category === c ? 'selected' : '' %>><%= c %></option><% } %>
+  </select>
+  <p class="error"><%= errors.category || '' %></p>
+
+  <label for="venue">Venue</label>
+  <input id="venue" name="venue" required minlength="<%= schema.venue.min %>" maxlength="<%= schema.venue.max %>" value="<%= values.venue ?? '' %>">
+  <p class="error"><%= errors.venue || '' %></p>
+
+  <label for="date">Date</label>
+  <input id="date" name="date" type="date" required value="<%= values.date ?? '' %>">
+  <p class="error"><%= errors.date || '' %></p>
+
+  <label for="basePrice">Base price (KZT)</label>
+  <input id="basePrice" name="basePrice" type="number" step="any" required min="<%= schema.basePrice.min %>" max="<%= schema.basePrice.max %>" value="<%= values.basePrice ?? '' %>">
+  <p class="error"><%= errors.basePrice || '' %></p>
+
+  <label for="capacity">Capacity</label>
+  <input id="capacity" name="capacity" type="number" step="1" required min="<%= schema.capacity.min %>" max="<%= schema.capacity.max %>" value="<%= values.capacity ?? '' %>">
+  <p class="error"><%= errors.capacity || '' %></p>
+
+  <label for="ticketsSold">Tickets sold</label>
+  <input id="ticketsSold" name="ticketsSold" type="number" step="1" required min="<%= schema.ticketsSold.min %>" max="<%= schema.ticketsSold.max %>" value="<%= values.ticketsSold ?? '' %>">
+  <p class="error"><%= errors.ticketsSold || '' %></p>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="4" maxlength="<%= schema.description.max %>"><%= values.description ?? '' %></textarea>
+  <p class="error"><%= errors.description || '' %></p>
+
+  <button type="submit">Save</button>
+</form>
+<%- include('../partials/footer') %>

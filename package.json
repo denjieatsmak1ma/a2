@@ -1,0 +1,20 @@
+{
+  "name": "wt2-event-ticketing",
+  "version": "2.0.0",
+  "description": "WT2 Assignment 2 - Variant 5 - Event Ticketing (Express 5, MVC)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Amina Tazhibayeva (SE-2522)",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

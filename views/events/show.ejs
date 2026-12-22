@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: event.title }) %>
+<% if (message) { %><p class="success" role="status"><%= message %></p><% } %>
+<div class="card">
+  <table>
+    <tr><th>Category</th><td><%= event.category %></td></tr>
+    <tr><th>Venue</th><td><%= event.venue %></td></tr>
+    <tr><th>Date</th><td><%= event.date %></td></tr>
+    <tr><th>Base price (KZT)</th><td><%= event.basePrice %></td></tr>
+    <tr><th>Capacity</th><td><%= event.capacity %></td></tr>
+    <tr><th>Tickets sold</th><td><%= event.ticketsSold %></td></tr>
+    <tr><th>Seats left</th><td><%= event.capacity - event.ticketsSold %></td></tr>
+    <tr><th>Description</th><td class="text"><%= event.description || '' %></td></tr>
+    <tr><th>Created</th><td><%= event.createdAt %></td></tr>
+    <tr><th>Updated</th><td><%= event.updatedAt %></td></tr>
+  </table>
+  <p class="actions">
+    <a class="button" href="/events/<%= event.id %>/edit">Edit</a>
+  </p>
+  <form method="post" action="/events/<%= event.id %>/delete" data-confirm="Delete this event?">
+    <button type="submit" class="danger">Delete</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

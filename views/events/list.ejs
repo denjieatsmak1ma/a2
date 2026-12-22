@@ -1,0 +1,49 @@
+<%- include('../partials/header', { title: 'Events' }) %>
+<% if (message) { %><p class="success" role="status"><%= message %></p><% } %>
+
+<form method="get" action="/events" class="card filters">
+  <label>Search <input type="search" name="q" maxlength="200" value="<%= query.q || '' %>"></label>
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      <% for (const c of categories) { %><option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= c %></option><% } %>
+    </select>
+  </label>
+  <label>Sort by
+    <select name="sort">
+      <% for (const s of sortFields) { %><option value="<%= s %>" <%= query.sort === s ? 'selected' : '' %>><%= s %></option><% } %>
+    </select>
+  </label>
+  <label>Order
+    <select name="order">
+      <% for (const o of orders) { %><option value="<%= o %>" <%= query.order === o ? 'selected' : '' %>><%= o %></option><% } %>
+    </select>
+  </label>
+  <% if (query.limit) { %><input type="hidden" name="limit" value="<%= query.limit %>"><% } %>
+  <button type="submit">Apply</button>
+</form>
+
+<p>Found: <%= total %></p>
+<% if (items.length === 0) { %>
+  <p>No events on this page.</p>
+<% } else { %>
+  <div class="card table-wrap"><table>
+    <tr><th>Title</th><th>Category</th><th>Date</th><th>Venue</th><th>Price (KZT)</th></tr>
+    <% for (const event of items) { %>
+      <tr>
+        <td><a href="/events/<%= event.id %>"><%= event.title %></a></td>
+        <td><%= event.category %></td>
+        <td><%= event.date %></td>
+        <td><%= event.venue %></td>
+        <td><%= event.basePrice %></td>
+      </tr>
+    <% } %>
+  </table></div>
+<% } %>
+
+<nav class="pagination" aria-label="Pagination">
+  <% if (page > 1) { %><a href="<%= pageLink(Math.min(page - 1, pages)) %>">Previous</a><% } %>
+  <span>Page <%= page %> of <%= pages %></span>
+  <% if (page < pages) { %><a href="<%= pageLink(page + 1) %>">Next</a><% } %>
+</nav>
+<%- include('../partials/footer') %>

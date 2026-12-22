@@ -1,0 +1,39 @@
+<%- include('partials/header', { title: 'Ticket price calculator' }) %>
+<% if (Object.keys(errors).length > 0) { %>
+  <div class="error-box" role="alert"><p>Please fix the errors:</p><ul>
+    <% for (const text of Object.values(errors)) { %><li><%= text %></li><% } %>
+  </ul></div>
+<% } %>
+
+<form method="get" action="/calculator" class="card">
+  <label for="basePrice">Base ticket price (KZT)</label>
+  <input id="basePrice" name="basePrice" type="number" step="any" required min="<%= schema.basePrice.min %>" max="<%= schema.basePrice.max %>" value="<%= values.basePrice ?? '' %>">
+
+  <label for="quantity">Number of tickets</label>
+  <input id="quantity" name="quantity" type="number" step="1" required min="<%= schema.quantity.min %>" max="<%= schema.quantity.max %>" value="<%= values.quantity ?? '1' %>">
+
+  <label for="buyerType">Buyer type</label>
+  <select id="buyerType" name="buyerType" required>
+    <% for (const t of buyerTypes) { %><option value="<%= t %>" <%= values.buyerType === t ? 'selected' : '' %>><%= t %></option><% } %>
+  </select>
+
+  <label for="daysBefore">Days before the event</label>
+  <input id="daysBefore" name="daysBefore" type="number" step="1" required min="<%= schema.daysBefore.min %>" max="<%= schema.daysBefore.max %>" value="<%= values.daysBefore ?? '0' %>">
+
+  <button type="submit">Calculate</button>
+</form>
+
+<% if (result) { %>
+  <div class="card">
+    <h2>Result</h2>
+    <table>
+      <tr><th>Discounts</th><td><%= result.discounts.map((d) => `${d.name} -${d.percent}%`).join(', ') || 'No discounts' %></td></tr>
+      <tr><th>Category</th><td><%= result.category %></td></tr>
+      <tr><th>Price per ticket</th><td><%= result.pricePerTicket.toFixed(2) %> KZT</td></tr>
+      <tr><th>Subtotal</th><td><%= result.subtotal.toFixed(2) %> KZT</td></tr>
+      <tr><th>Service fee (5%)</th><td><%= result.serviceFee.toFixed(2) %> KZT</td></tr>
+      <tr><th>Total</th><td><strong><%= result.total.toFixed(2) %> KZT</strong></td></tr>
+    </table>
+  </div>
+<% } %>
+<%- include('partials/footer') %>
